@@ -76,7 +76,7 @@ const SolutionPreview: React.FC = () => {
             
             <p className="mt-6 flex items-center gap-2 text-sm text-slate-400">
               <Layers size={16} className="text-brand-400 flex-shrink-0" />
-              <span>Access benchmarks for 10+ other industries in the full platform.</span>
+              <span>Access benchmarks for 10+ other sectors in the full platform.</span>
             </p>
           </div>
 
