@@ -1,0 +1,151 @@
+import React, { useState } from 'react';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, Legend } from 'recharts';
+import { Building2, Zap, ShoppingCart } from 'lucide-react';
+
+// Dummy data for visualization
+const SECTOR_DATA = {
+  Retail: [
+    { name: 'Gross Margin', company: 42, industry: 35 },
+    { name: 'Op. Margin', company: 12, industry: 15 },
+    { name: 'YoY Growth', company: 8, industry: 5 },
+  ],
+  Technology: [
+    { name: 'Gross Margin', company: 65, industry: 70 },
+    { name: 'Op. Margin', company: 25, industry: 22 },
+    { name: 'YoY Growth', company: 30, industry: 18 },
+  ],
+  Energy: [
+    { name: 'Gross Margin', company: 38, industry: 40 },
+    { name: 'Op. Margin', company: 18, industry: 14 },
+    { name: 'YoY Growth', company: 4, industry: 6 },
+  ],
+};
+
+type SectorKey = keyof typeof SECTOR_DATA;
+
+const SolutionPreview: React.FC = () => {
+  const [activeSector, setActiveSector] = useState<SectorKey>('Technology');
+
+  const handleSectorChange = (sector: SectorKey) => {
+    setActiveSector(sector);
+  };
+
+  return (
+    <section id="solution" className="py-20 md:py-32 bg-slate-900 text-white overflow-hidden" aria-labelledby="solution-heading">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+          
+          {/* Text Content */}
+          <div className="lg:w-5/12">
+            <h2 id="solution-heading" className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              All your benchmarks. <br />
+              <span className="text-brand-400">One agile platform.</span>
+            </h2>
+            <p className="mt-6 text-lg text-slate-300">
+              Dashboard Sectorial brings all relevant benchmarks together. Select your industry and instantly access aggregated data such as average margins, growth rates, and profitability indicators.
+            </p>
+            <p className="mt-4 text-lg text-slate-300">
+              Experience clarity designed for informed strategic decision-making.
+            </p>
+
+            <div className="mt-10 flex flex-wrap gap-3">
+              <button
+                onClick={() => handleSectorChange('Retail')}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors ${activeSector === 'Retail' ? 'bg-white text-brand-900' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
+              >
+                <ShoppingCart size={16} /> Retail
+              </button>
+              <button
+                onClick={() => handleSectorChange('Technology')}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors ${activeSector === 'Technology' ? 'bg-white text-brand-900' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
+              >
+                <Building2 size={16} /> Technology
+              </button>
+              <button
+                onClick={() => handleSectorChange('Energy')}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors ${activeSector === 'Energy' ? 'bg-white text-brand-900' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
+              >
+                <Zap size={16} /> Energy
+              </button>
+            </div>
+          </div>
+
+          {/* Interactive Mockup */}
+          <div className="lg:w-7/12 w-full">
+            <div className="relative rounded-xl border border-slate-800 bg-slate-950/50 p-2 shadow-2xl backdrop-blur-sm">
+              <div className="absolute inset-0 bg-gradient-to-tr from-brand-500/10 to-emerald-500/10 rounded-xl pointer-events-none"></div>
+              
+              {/* Mockup Window Header */}
+              <div className="flex items-center gap-2 border-b border-slate-800 px-4 py-3 bg-slate-900/80 rounded-t-lg">
+                <div className="flex gap-1.5">
+                  <div className="h-3 w-3 rounded-full bg-slate-700"></div>
+                  <div className="h-3 w-3 rounded-full bg-slate-700"></div>
+                  <div className="h-3 w-3 rounded-full bg-slate-700"></div>
+                </div>
+                <div className="mx-auto text-xs font-medium text-slate-500">foresight.com/dashboard</div>
+              </div>
+
+              {/* Mockup Content */}
+              <div className="p-6 bg-slate-900 rounded-b-lg">
+                <div className="flex items-center justify-between mb-8">
+                  <h3 className="text-lg font-semibold text-white flex items-center gap-2">
+                    {activeSector === 'Technology' && <Building2 className="text-brand-400" size={20} />}
+                    {activeSector === 'Retail' && <ShoppingCart className="text-brand-400" size={20} />}
+                    {activeSector === 'Energy' && <Zap className="text-brand-400" size={20} />}
+                    {activeSector} Sector Overview
+                  </h3>
+                  <div className="text-sm text-slate-400">Q3 2024 Data</div>
+                </div>
+
+                <div className="h-[300px] w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart
+                      data={SECTOR_DATA[activeSector]}
+                      margin={{ top: 20, right: 30, left: 0, bottom: 5 }}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" stroke="#334155" vertical={false} />
+                      <XAxis 
+                        dataKey="name" 
+                        stroke="#94a3b8" 
+                        tick={{ fill: '#94a3b8', fontSize: 12 }} 
+                        axisLine={false}
+                        tickLine={false}
+                      />
+                      <YAxis 
+                        stroke="#94a3b8" 
+                        tick={{ fill: '#94a3b8', fontSize: 12 }} 
+                        axisLine={false}
+                        tickLine={false}
+                        tickFormatter={(value) => `${value}%`}
+                      />
+                      <Tooltip 
+                        cursor={{ fill: '#1e293b', opacity: 0.5 }}
+                        contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', color: '#f8fafc' }}
+                        formatter={(value: number) => [`${value}%`, '']}
+                      />
+                      <Legend wrapperStyle={{ paddingTop: '20px' }} />
+                      <Bar name="Your Company" dataKey="company" fill="#3b82f6" radius={[4, 4, 0, 0]} maxBarSize={50}>
+                         {
+                            SECTOR_DATA[activeSector].map((entry, index) => (
+                              <Cell key={`cell-${index}`} fill={entry.company >= entry.industry ? '#22c55e' : '#3b82f6'} />
+                            ))
+                          }
+                      </Bar>
+                      <Bar name="Industry Avg." dataKey="industry" fill="#64748b" radius={[4, 4, 0, 0]} maxBarSize={50} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="mt-4 text-xs text-center text-slate-500 sr-only">
+                  Bar chart showing {activeSector} sector comparison. Your company vs Industry Average across Gross Margin, Operating Margin, and Year over Year Growth.
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default SolutionPreview;
