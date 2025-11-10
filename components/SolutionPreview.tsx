@@ -41,7 +41,6 @@ const SolutionPreview: React.FC = () => {
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
           
-          {/* Text Content */}
           <div className="lg:w-5/12">
             <h2 id="solution-heading" className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
               All your benchmarks. <br />
