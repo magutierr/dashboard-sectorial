@@ -99,7 +99,7 @@ const ContactForm: React.FC = () => {
                 
                 <div>
                   <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">
-                    Work Email <span className="text-brand-600" aria-hidden="true">*</span>
+                    Email <span className="text-brand-600" aria-hidden="true">*</span>
                   </label>
                   <input
                     type="email"
@@ -109,7 +109,7 @@ const ContactForm: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full rounded-md border-slate-300 shadow-sm px-4 py-3 border focus:border-brand-500 focus:ring-brand-500 sm:text-sm text-slate-900"
-                    placeholder="jane@company.com"
+                    placeholder="jane@mail.com"
                   />
                 </div>
 
