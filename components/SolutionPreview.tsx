@@ -1,23 +1,24 @@
 import React, { useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, Legend } from 'recharts';
-import { Building2, Zap, ShoppingCart } from 'lucide-react';
+import { Building2, Zap, ShoppingCart, Layers } from 'lucide-react';
 
-// Dummy data for visualization
+// Data with specific, valuable indicators per sector
+// Added 'lowerIsBetter' flag for metrics where a lower score is preferable (e.g., Churn)
 const SECTOR_DATA = {
-  Retail: [
-    { name: 'Gross Margin', company: 42, industry: 35 },
-    { name: 'Op. Margin', company: 12, industry: 15 },
-    { name: 'YoY Growth', company: 8, industry: 5 },
-  ],
   Technology: [
-    { name: 'Gross Margin', company: 65, industry: 70 },
-    { name: 'Op. Margin', company: 25, industry: 22 },
-    { name: 'YoY Growth', company: 30, industry: 18 },
+    { name: 'Gross Margin', company: 78, industry: 72 },
+    { name: 'MRR Growth', company: 34, industry: 25 },
+    { name: 'Churn Rate', company: 2.4, industry: 5.8, lowerIsBetter: true },
+  ],
+  Retail: [
+    { name: 'Gross Margin', company: 46, industry: 41 },
+    { name: 'Online Mix', company: 38, industry: 28 },
+    { name: 'Cart Abandon', company: 62, industry: 70, lowerIsBetter: true },
   ],
   Energy: [
-    { name: 'Gross Margin', company: 38, industry: 40 },
-    { name: 'Op. Margin', company: 18, industry: 14 },
-    { name: 'YoY Growth', company: 4, industry: 6 },
+    { name: 'EBITDA Margin', company: 35, industry: 30 },
+    { name: 'Cap. Factor', company: 92, industry: 85 },
+    { name: 'Debt Ratio', company: 42, industry: 55, lowerIsBetter: true },
   ],
 };
 
@@ -28,6 +29,11 @@ const SolutionPreview: React.FC = () => {
 
   const handleSectorChange = (sector: SectorKey) => {
     setActiveSector(sector);
+  };
+
+  // Helper to determine if company performance is better than industry
+  const isPerformanceGood = (company: number, industry: number, lowerIsBetter?: boolean) => {
+    return lowerIsBetter ? company <= industry : company >= industry;
   };
 
   return (
@@ -42,24 +48,24 @@ const SolutionPreview: React.FC = () => {
               <span className="text-brand-400">One agile platform.</span>
             </h2>
             <p className="mt-6 text-lg text-slate-300">
-              Dashboard Sectorial brings all relevant benchmarks together. Select your industry and instantly access aggregated data such as average margins, growth rates, and profitability indicators.
+              Dashboard Sectorial brings all relevant benchmarks together. Select your industry and instantly access aggregated data such as average margins, growth rates, and specific operational KPIs.
             </p>
             <p className="mt-4 text-lg text-slate-300">
               Experience clarity designed for informed strategic decision-making.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-3">
+               <button
+                onClick={() => handleSectorChange('Technology')}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors ${activeSector === 'Technology' ? 'bg-white text-brand-900' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
+              >
+                <Building2 size={16} /> Technology
+              </button>
               <button
                 onClick={() => handleSectorChange('Retail')}
                 className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors ${activeSector === 'Retail' ? 'bg-white text-brand-900' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
               >
                 <ShoppingCart size={16} /> Retail
-              </button>
-              <button
-                onClick={() => handleSectorChange('Technology')}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors ${activeSector === 'Technology' ? 'bg-white text-brand-900' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
-              >
-                <Building2 size={16} /> Technology
               </button>
               <button
                 onClick={() => handleSectorChange('Energy')}
@@ -68,6 +74,11 @@ const SolutionPreview: React.FC = () => {
                 <Zap size={16} /> Energy
               </button>
             </div>
+            
+            <p className="mt-6 flex items-center gap-2 text-sm text-slate-400">
+              <Layers size={16} className="text-brand-400 flex-shrink-0" />
+              <span>Access benchmarks for 10+ other industries in the full platform.</span>
+            </p>
           </div>
 
           {/* Interactive Mockup */}
@@ -124,19 +135,22 @@ const SolutionPreview: React.FC = () => {
                         formatter={(value: number) => [`${value}%`, '']}
                       />
                       <Legend wrapperStyle={{ paddingTop: '20px' }} />
-                      <Bar name="Your Company" dataKey="company" fill="#3b82f6" radius={[4, 4, 0, 0]} maxBarSize={50}>
+                      <Bar name="Your Company" dataKey="company" fill="#22c55e" radius={[4, 4, 0, 0]} maxBarSize={60}>
                          {
                             SECTOR_DATA[activeSector].map((entry, index) => (
-                              <Cell key={`cell-${index}`} fill={entry.company >= entry.industry ? '#22c55e' : '#3b82f6'} />
+                              <Cell 
+                                key={`cell-${index}`} 
+                                fill={isPerformanceGood(entry.company, entry.industry, entry.lowerIsBetter) ? '#22c55e' : '#3b82f6'} 
+                              />
                             ))
                           }
                       </Bar>
-                      <Bar name="Industry Avg." dataKey="industry" fill="#64748b" radius={[4, 4, 0, 0]} maxBarSize={50} />
+                      <Bar name="Industry Avg." dataKey="industry" fill="#64748b" radius={[4, 4, 0, 0]} maxBarSize={60} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
                 <div className="mt-4 text-xs text-center text-slate-500 sr-only">
-                  Bar chart showing {activeSector} sector comparison. Your company vs Industry Average across Gross Margin, Operating Margin, and Year over Year Growth.
+                  Bar chart showing {activeSector} sector comparison.
                 </div>
               </div>
 
