@@ -23,7 +23,7 @@ This is a React-based landing page for Foresight's "Dashboard Sectorial" product
     # or
     yarn install
     ```
-    *(Note: If you are running this in a pure environment without a pre-configured `package.json`, you will need `react`, `react-dom`, `react-helmet-async`, `lucide-react`, `recharts`, and a build tool like Vite).*
+    *(Note: If you are running this in a pure environment without a pre-configured `package.json`, you will need `react`, `react-dom`, `react-helmet-async`, `lucide-react`, `recharts` and a build tool like Vite).*
 
 2.  **Run locally:**
     ```bash

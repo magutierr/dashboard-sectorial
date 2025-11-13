@@ -37,24 +37,20 @@ const SolutionPreview: React.FC = () => {
   };
 
   return (
-    <section id="solution" className="py-20 md:py-32 bg-slate-900 text-white overflow-hidden" aria-labelledby="solution-heading">
+    <section id="solution" className="py-16 md:py-20 bg-slate-900 text-white overflow-hidden" aria-labelledby="solution-heading">
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-          
+
           <div className="lg:w-5/12">
             <h2 id="solution-heading" className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
               All your benchmarks. <br />
               <span className="text-brand-400">One agile platform.</span>
             </h2>
             <p className="mt-6 text-lg text-slate-300">
-              Dashboard Sectorial brings all relevant benchmarks together. Select your industry and instantly access aggregated data such as average margins, growth rates, and specific operational KPIs.
+                <i>Dashboard Sectorial</i>  brings all relevant benchmarks together. Select your industry and instantly access aggregated data such as average margins, growth rates and specific operational KPIs.
             </p>
-            <p className="mt-4 text-lg text-slate-300">
-              Experience clarity designed for informed strategic decision-making.
-            </p>
-
             <div className="mt-10 flex flex-wrap gap-3">
-               <button
+              <button
                 onClick={() => handleSectorChange('Technology')}
                 className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors ${activeSector === 'Technology' ? 'bg-white text-brand-900' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
               >
@@ -72,8 +68,11 @@ const SolutionPreview: React.FC = () => {
               >
                 <Zap size={16} /> Energy
               </button>
+              <p className="mt-4 text-lg text-slate-300">
+                Experience clarity designed for informed strategic decision-making.
+              </p>
             </div>
-            
+
             <p className="mt-6 flex items-center gap-2 text-sm text-slate-400">
               <Layers size={16} className="text-brand-400 flex-shrink-0" />
               <span>Access benchmarks for 10+ other sectors in the full platform.</span>
@@ -84,7 +83,7 @@ const SolutionPreview: React.FC = () => {
           <div className="lg:w-7/12 w-full">
             <div className="relative rounded-xl border border-slate-800 bg-slate-950/50 p-2 shadow-2xl backdrop-blur-sm">
               <div className="absolute inset-0 bg-gradient-to-tr from-brand-500/10 to-emerald-500/10 rounded-xl pointer-events-none"></div>
-              
+
               {/* Mockup Window Header */}
               <div className="flex items-center gap-2 border-b border-slate-800 px-4 py-3 bg-slate-900/80 rounded-t-lg">
                 <div className="flex gap-1.5">
@@ -114,35 +113,35 @@ const SolutionPreview: React.FC = () => {
                       margin={{ top: 20, right: 30, left: 0, bottom: 5 }}
                     >
                       <CartesianGrid strokeDasharray="3 3" stroke="#334155" vertical={false} />
-                      <XAxis 
-                        dataKey="name" 
-                        stroke="#94a3b8" 
-                        tick={{ fill: '#94a3b8', fontSize: 12 }} 
+                      <XAxis
+                        dataKey="name"
+                        stroke="#94a3b8"
+                        tick={{ fill: '#94a3b8', fontSize: 12 }}
                         axisLine={false}
                         tickLine={false}
                       />
-                      <YAxis 
-                        stroke="#94a3b8" 
-                        tick={{ fill: '#94a3b8', fontSize: 12 }} 
+                      <YAxis
+                        stroke="#94a3b8"
+                        tick={{ fill: '#94a3b8', fontSize: 12 }}
                         axisLine={false}
                         tickLine={false}
                         tickFormatter={(value) => `${value}%`}
                       />
-                      <Tooltip 
+                      <Tooltip
                         cursor={{ fill: '#1e293b', opacity: 0.5 }}
                         contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', color: '#f8fafc' }}
                         formatter={(value: number) => [`${value}%`, '']}
                       />
                       <Legend wrapperStyle={{ paddingTop: '20px' }} />
                       <Bar name="Your Company" dataKey="company" fill="#22c55e" radius={[4, 4, 0, 0]} maxBarSize={60}>
-                         {
-                            SECTOR_DATA[activeSector].map((entry, index) => (
-                              <Cell 
-                                key={`cell-${index}`} 
-                                fill={isPerformanceGood(entry.company, entry.industry, entry.lowerIsBetter) ? '#22c55e' : '#3b82f6'} 
-                              />
-                            ))
-                          }
+                        {
+                          SECTOR_DATA[activeSector].map((entry, index) => (
+                            <Cell
+                              key={`cell-${index}`}
+                              fill={isPerformanceGood(entry.company, entry.industry, entry.lowerIsBetter) ? '#22c55e' : '#3b82f6'}
+                            />
+                          ))
+                        }
                       </Bar>
                       <Bar name="Industry Avg." dataKey="industry" fill="#64748b" radius={[4, 4, 0, 0]} maxBarSize={60} />
                     </BarChart>

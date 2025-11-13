@@ -2,27 +2,31 @@ import React from 'react';
 import { CheckCircle2 } from 'lucide-react';
 
 const benefitsList = [
-  {
-    title: "Instant Comparisons",
-    description: "Quickly understand how your company compares to others in the same sector with side-by-side visualizations."
-  },
-  {
-    title: "Centralized Intelligence",
-    description: "Access key financial indicators without reading multiple annual reports or scouring disparate databases."
-  },
-  {
-    title: "Strategic Clarity",
-    description: "Identify areas of strength and opportunities for improvement to make faster, data-driven strategic decisions."
-  },
-  {
-    title: "Always Up-to-Date",
-    description: "Benchmarks refer to the latest public data available, ensuring you aren't making decisions based on old news."
-  }
+	{
+		title: 'Instant Comparisons',
+		description:
+			'Quickly understand how your company compares to others in the same sector with side-by-side visualizations.',
+	},
+	{
+		title: 'Centralized Intelligence',
+		description:
+			'Access key financial indicators without reading multiple annual reports or scouring disparate databases.',
+	},
+	{
+		title: 'Strategic Clarity',
+		description:
+			'Identify areas of strength and opportunities for improvement to make faster, data-driven strategic decisions.',
+	},
+	{
+		title: 'Always Up-to-Date',
+		description:
+			'Benchmarks refer to the latest public data available, ensuring you aren\'t making decisions based on old news.',
+	},
 ];
 
 const Benefits: React.FC = () => {
   return (
-    <section id="benefits" className="py-20 md:py-32 bg-slate-50" aria-labelledby="benefits-heading">
+  <section id="benefits" className="pt-20 pb-20 bg-slate-50" aria-labelledby="benefits-heading">
       <div className="container mx-auto px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-16">
           <h2 id="benefits-heading" className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
