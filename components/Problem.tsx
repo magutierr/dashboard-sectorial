@@ -19,7 +19,7 @@ const Problem: React.FC = () => {
             <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-red-100 text-red-600 mb-6">
               <FileSearch size={24} />
             </div>
-            <h3 className="text-xl font-semibold text-slate-900 mb-2">Scattered Data</h3>
+            <h3 className="text-xl font-semibold text-slate-900 mb-2">Siloed Data</h3>
             <p className="text-slate-600">
               Financial benchmarks are hidden across dozens of PDFs, databases and annual reports, making collection tedious.
             </p>

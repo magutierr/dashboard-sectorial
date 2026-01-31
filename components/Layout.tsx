@@ -1,5 +1,5 @@
 import React, { ReactNode } from 'react';
-import { TrendingUp, Linkedin, Twitter, Youtube } from 'lucide-react';
+import { TrendingUp } from 'lucide-react';
 
 interface LayoutProps {
   children: ReactNode;
@@ -42,23 +42,9 @@ const Footer: React.FC = () => (
         <p className="text-sm text-slate-500">
           © {new Date().getFullYear()} Foresight. All rights reserved.
         </p>
-        <div className="flex items-center gap-4">
-          <a href="mailto:hello@foresight.com" className="text-sm font-medium text-slate-600 hover:text-brand-600 transition-colors">
-            hello@foresight.com
-          </a>
-          <div className="h-4 w-px bg-slate-300 hidden md:block"></div>
-          <div className="flex gap-4 text-slate-400">
-            <a href="#" aria-label="LinkedIn" className="hover:text-brand-600 transition-colors">
-              <Linkedin size={20} />
-            </a>
-            <a href="#" aria-label="Twitter" className="hover:text-brand-600 transition-colors">
-              <Twitter size={20} />
-            </a>
-            <a href="#" aria-label="YouTube" className="hover:text-brand-600 transition-colors">
-              <Youtube size={20} />
-            </a>
-          </div>
-        </div>
+        <a href="#early-access" className="text-sm font-medium text-brand-600 hover:text-brand-700 transition-colors">
+          Get Early Access
+        </a>
       </div>
     </div>
   </footer>

@@ -19,11 +19,11 @@ const Hero: React.FC = () => {
           <span className="text-brand-600">Stacks Up</span> Against the Industry
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-600 md:text-xl">
-          <i>Dashboard Sectorial</i> helps you instantly visualize key industry averages and compare your company’s performance without reading endless reports.
+          <i>Foresight</i> helps you instantly visualize key industry averages and compare your company’s performance without reading endless reports.
         </p>
         <div className="mt-10 flex flex-col w-full sm:w-auto sm:flex-row items-center justify-center gap-4">
           <a
-            href="#earlccess"
+            href="#early-access"
             className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-brand-600 px-8 text-base font-semibold text-white shadow-lg shadow-brand-600/20 transition-all hover:bg-brand-700 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
           >
             Request Early Access

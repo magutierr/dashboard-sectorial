@@ -33,7 +33,7 @@ const Benefits: React.FC = () => {
             Make decisions with confidence.
           </h2>
           <p className="mt-4 text-lg text-slate-600">
-            Stop guessing where you stand. Start knowing.
+            Stop guessing where you stand. Start deciding.
           </p>
         </div>
 

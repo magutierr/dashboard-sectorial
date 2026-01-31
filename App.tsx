@@ -11,7 +11,7 @@ const App: React.FC = () => {
   return (
     <Layout>
       <SEO 
-        title="Dashboard Sectorial - Benchmark Your Performance | Foresight"
+        title="Foresight - Benchmark Your Performance"
         description="Instantly visualize key industry averages and compare your company’s performance without reading endless reports. Join early access today."
         canonical="https://foresight.com/dashboard-sectorial"
       />

@@ -1,10 +1,9 @@
 import React, { useState, FormEvent } from 'react';
-import { Loader2, CheckCircle, AlertCircle } from 'lucide-react';
+import { Loader2, CheckCircle, AlertCircle, ShieldCheck } from 'lucide-react';
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error';
 
 const ContactForm: React.FC = () => {
-  const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [formState, setFormState] = useState<FormState>('idle');
   const [errorMessage, setErrorMessage] = useState('');
@@ -15,7 +14,7 @@ const ContactForm: React.FC = () => {
     setErrorMessage('');
 
     // Basic validation
-    if (!fullName.trim() || !email.trim()) {
+    if (!email.trim()) {
       setFormState('idle');
       return;
     }
@@ -26,14 +25,22 @@ const ContactForm: React.FC = () => {
        return;
     }
 
-    // Simulate API call
+    // Send to Formspree
     try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      // In a real app, you would POST to an API endpoint here.
-      // console.log('Lead captured:', { fullName, email });
-      setFormState('success');
-      setFullName('');
-      setEmail('');
+      const response = await fetch('https://formspree.io/f/meolvyow', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email }),
+      });
+
+      if (response.ok) {
+        setFormState('success');
+        setEmail('');
+      } else {
+        throw new Error('Form submission failed');
+      }
     } catch (error) {
       setFormState('error');
       setErrorMessage('Something went wrong. Please try again later.');
@@ -82,22 +89,6 @@ const ContactForm: React.FC = () => {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6" noValidate aria-label="Early access form">
                 <div>
-                  <label htmlFor="fullName" className="block text-sm font-medium text-slate-700 mb-1">
-                    Full Name <span className="text-brand-600" aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="fullName"
-                    name="fullName"
-                    required
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    className="w-full rounded-md border-slate-300 shadow-sm px-4 py-3 border focus:border-brand-500 focus:ring-brand-500 sm:text-sm text-slate-900"
-                    placeholder="Jane Doe"
-                  />
-                </div>
-                
-                <div>
                   <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">
                     Email <span className="text-brand-600" aria-hidden="true">*</span>
                   </label>
@@ -134,9 +125,10 @@ const ContactForm: React.FC = () => {
                     'Get Early Access'
                   )}
                 </button>
-                <p className="text-xs text-center text-slate-500 mt-4">
-                  We respect your privacy. No spam, ever.
-                </p>
+                <div className="flex items-center justify-center gap-2 mt-4 text-sm text-slate-600">
+                  <ShieldCheck size={18} className="text-green-600" />
+                  <span>No credit card required. No spam, ever.</span>
+                </div>
               </form>
             )}
           </div>
